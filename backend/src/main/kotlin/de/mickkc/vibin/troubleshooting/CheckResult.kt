@@ -30,4 +30,10 @@ data class CheckResult(
     val state: CheckResultState,
     val type: CheckResultMessageType,
     val args: List<String>
-)
+) {
+    fun formatName(lang: String): String
+        = TroubleshootingManager.translator.getTranslation(lang, "status.name.$name")
+
+    fun format(lang: String): String
+        = TroubleshootingManager.translator.getTranslation(lang, "status.${type.name.lowercase()}", *args.toTypedArray())
+}
