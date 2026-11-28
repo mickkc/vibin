@@ -1,5 +1,7 @@
 package de.mickkc.vibin.troubleshooting
 
+import de.mickkc.vibin.dto.TroubleshootingDto
+
 enum class CheckResultState {
     Error,
     Warning,
@@ -34,6 +36,8 @@ data class CheckResult(
     fun formatName(lang: String): String
         = TroubleshootingManager.translator.getTranslation(lang, "status.name.$name")
 
-    fun format(lang: String): String
+    fun formatMessage(lang: String): String
         = TroubleshootingManager.translator.getTranslation(lang, "status.${type.name.lowercase()}", *args.toTypedArray())
+
+    fun toDto(lang: String) = TroubleshootingDto(state, formatName(lang), formatMessage(lang))
 }

@@ -78,6 +78,8 @@ fun Application.module() {
 
     configureSecurityRoutes()
 
+    configureTroubleshootingRoutes()
+
     Tasks.configure()
     TaskScheduler.start()
 
