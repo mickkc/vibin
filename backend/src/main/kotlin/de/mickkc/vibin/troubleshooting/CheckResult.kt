@@ -24,7 +24,12 @@ enum class CheckResultMessageType {
     DatabaseConnected,
     MigrationsFailed,
     MigrationsPending,
-    DbUpToDate
+    DbUpToDate,
+    NoExternalUrl,
+    UnsupportedProtocol,
+    ExternalUrlIsLocal,
+    ExternalUrlInvalid,
+    ExternalUrlValid
 }
 
 data class CheckResult(

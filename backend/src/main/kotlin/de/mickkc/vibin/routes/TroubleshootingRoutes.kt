@@ -2,12 +2,14 @@ package de.mickkc.vibin.routes
 
 import de.mickkc.vibin.dto.TroubleshootingDto
 import de.mickkc.vibin.troubleshooting.TroubleshootingManager
+import de.mickkc.vibin.troubleshooting.impl.ExternalUrlChecker
 import io.ktor.server.application.*
 import io.ktor.server.auth.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import io.ktor.server.routing.openapi.*
 import io.ktor.utils.io.*
+import kotlin.collections.map
 
 @OptIn(ExperimentalKtorApi::class)
 fun Application.configureTroubleshootingRoutes()  = routing {
@@ -34,6 +36,17 @@ fun Application.configureTroubleshootingRoutes()  = routing {
             authResponses {
                 successResponse<List<TroubleshootingDto>>("A list of all performed checks.")
             }
+        }
+    }
+
+    get("/api/troubleshooting/check-base-url") {
+        call.respondText(ExternalUrlChecker.verification)
+    }.describe {
+        operationId = "getBaseUrlVerification"
+        summary = "Used internally to check if the external URL is valid"
+        tag("Status")
+        responses {
+            successResponse<String>("A verification string")
         }
     }
 }
