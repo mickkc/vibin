@@ -1,6 +1,7 @@
 package de.mickkc.vibin.troubleshooting
 
 import de.mickkc.vibin.troubleshooting.impl.DatabaseConnectionChecker
+import de.mickkc.vibin.troubleshooting.impl.EnvironmentVariableChecker
 import de.mickkc.vibin.troubleshooting.impl.ExternalUrlChecker
 import de.mickkc.vibin.troubleshooting.impl.FlywayStatusChecker
 import de.mickkc.vibin.troubleshooting.impl.ImageCacheDirectoryChecker
@@ -22,7 +23,8 @@ object TroubleshootingManager {
         ThumbnailDirectoryChecker,
         ImageCacheDirectoryChecker,
         ExternalUrlChecker,
-        StorageSpaceChecker
+        StorageSpaceChecker,
+        EnvironmentVariableChecker
     )
 
     val translator = Translator("messages_status")

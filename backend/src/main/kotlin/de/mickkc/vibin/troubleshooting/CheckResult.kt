@@ -32,7 +32,9 @@ enum class CheckResultMessageType {
     ExternalUrlValid,
     FreeSpaceCheckFailed,
     LowFreeStorageSpace,
-    FreeStorageSpace
+    FreeStorageSpace,
+    MissingOrInvalidEnv,
+    EnvSuccess
 }
 
 data class CheckResult(
