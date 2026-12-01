@@ -29,7 +29,10 @@ enum class CheckResultMessageType {
     UnsupportedProtocol,
     ExternalUrlIsLocal,
     ExternalUrlInvalid,
-    ExternalUrlValid
+    ExternalUrlValid,
+    FreeSpaceCheckFailed,
+    LowFreeStorageSpace,
+    FreeStorageSpace
 }
 
 data class CheckResult(
