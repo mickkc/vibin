@@ -34,7 +34,9 @@ enum class CheckResultMessageType {
     LowFreeStorageSpace,
     FreeStorageSpace,
     MissingOrInvalidEnv,
-    EnvSuccess
+    EnvSuccess,
+    ProgramAvailable,
+    ProgramNotAvailable
 }
 
 data class CheckResult(
