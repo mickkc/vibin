@@ -12,6 +12,7 @@ import de.mickkc.vibin.troubleshooting.impl.StorageSpaceChecker
 import de.mickkc.vibin.troubleshooting.impl.ThumbnailDirectoryChecker
 import de.mickkc.vibin.troubleshooting.impl.TrackDirectoryChecker
 import de.mickkc.vibin.troubleshooting.impl.UploadDirectoryChecker
+import de.mickkc.vibin.troubleshooting.impl.UploadPathChecker
 import de.mickkc.vibin.troubleshooting.impl.serverversion.ServerVersionChecker
 import de.mickkc.vibin.utils.Translator
 import org.slf4j.LoggerFactory
@@ -26,6 +27,7 @@ object TroubleshootingManager {
         FlywayStatusChecker,
         TrackDirectoryChecker,
         UploadDirectoryChecker,
+        UploadPathChecker,
         ThumbnailDirectoryChecker,
         ImageCacheDirectoryChecker,
         ExternalUrlChecker,

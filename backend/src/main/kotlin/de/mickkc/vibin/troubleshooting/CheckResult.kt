@@ -37,7 +37,10 @@ enum class CheckResultMessageType {
     EnvSuccess,
     ProgramAvailable,
     ProgramNotAvailable,
-    ErrorWhileChecking
+    ErrorWhileChecking,
+    UploadPathsCollide,
+    InvalidPlaceholder,
+    UploadPathsValid
 }
 
 data class CheckResult(
