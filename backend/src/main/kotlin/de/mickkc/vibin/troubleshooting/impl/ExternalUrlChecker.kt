@@ -12,6 +12,7 @@ import io.ktor.client.statement.*
 import io.ktor.http.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import org.jetbrains.annotations.TestOnly
 import java.net.InetAddress
 import java.net.URL
 
@@ -19,7 +20,7 @@ object ExternalUrlChecker : Checker("external_url") {
 
     val verification = CryptoUtil.createToken()
 
-    private val client = HttpClient(CIO)
+    private var client = HttpClient(CIO)
 
     override suspend fun check(): CheckResult {
         val url = EnvUtil.getOrNull(EnvUtil.EXTERNAL_URL)
@@ -53,4 +54,12 @@ object ExternalUrlChecker : Checker("external_url") {
         }
     }
 
+    @TestOnly
+    suspend fun checkWithClient(client: HttpClient): CheckResult {
+        val oldClient = ExternalUrlChecker.client
+        ExternalUrlChecker.client = client
+        return check().also {
+            ExternalUrlChecker.client = oldClient
+        }
+    }
 }
