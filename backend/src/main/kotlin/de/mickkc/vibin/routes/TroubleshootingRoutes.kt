@@ -1,20 +1,28 @@
 package de.mickkc.vibin.routes
 
+import de.mickkc.vibin.dto.SuccessDto
 import de.mickkc.vibin.dto.TroubleshootingDto
+import de.mickkc.vibin.dto.errors.ErrorDto
+import de.mickkc.vibin.mail.MailLayout
+import de.mickkc.vibin.mail.MailSender
+import de.mickkc.vibin.mail.TextMailContent
+import de.mickkc.vibin.templates.TemplateTranslator
 import de.mickkc.vibin.troubleshooting.TroubleshootingManager
 import de.mickkc.vibin.troubleshooting.impl.ExternalUrlChecker
+import io.ktor.openapi.*
 import io.ktor.server.application.*
 import io.ktor.server.auth.*
+import io.ktor.server.html.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import io.ktor.server.routing.openapi.*
-import io.ktor.server.websocket.webSocket
+import io.ktor.server.websocket.*
 import io.ktor.utils.io.*
-import io.ktor.websocket.Frame
-import io.ktor.websocket.readText
+import io.ktor.websocket.*
 import kotlinx.coroutines.channels.consumeEach
+import kotlinx.html.html
+import kotlinx.html.stream.appendHTML
 import org.slf4j.LoggerFactory
-import kotlin.collections.map
 
 @OptIn(ExperimentalKtorApi::class)
 fun Application.configureTroubleshootingRoutes()  = routing {
@@ -40,6 +48,53 @@ fun Application.configureTroubleshootingRoutes()  = routing {
             }
             authResponses {
                 successResponse<List<TroubleshootingDto>>("A list of all performed checks.")
+            }
+        }
+
+        getP("/api/troublshooting/mail/test") {
+            val user = call.getUser()
+                ?: unauthorized()
+
+            if (!user.isAdmin)
+                forbidden("Only admins can send test mails.")
+
+            val address = call.parameters["address"]?.takeIf { it.isNotEmpty() }
+                ?: user.email?.takeIf { it.isNotEmpty() }
+                ?: missingParameter("address")
+
+            MailSender.sendMail(
+                to = address,
+                subject = TemplateTranslator.getTranslation("mails.test.title"),
+                body = buildString {
+                    appendHTML().html {
+                        insert(MailLayout("mails.test.title")) {
+                            headerTextKey = "mails.test.title"
+                            content {
+                                insert(TextMailContent("mails.test.body")) {}
+                            }
+                        }
+                    }
+                }
+            )
+
+            call.success()
+        }.describe {
+            operationId = "sendTestMail"
+            summary = "Send a test email"
+            description = "This endpoint can only be called by administrators."
+            tag("Status")
+            parameters {
+                q("address", "admin@example.com", required = false,
+                    description = "The target email address. Can be omitted or empty to send to the user's email address. " +
+                            "If the user does not have an email address, a `MISSING_PARAMETER` response is returned.")
+            }
+            authResponses {
+                successResponse<SuccessDto>("Mail was sent successfully")
+                missingParameterResponse("address")
+                default {
+                    schema = jsonSchema<ErrorDto>()
+                    description = "Sending test mail failed."
+                }
             }
         }
     }

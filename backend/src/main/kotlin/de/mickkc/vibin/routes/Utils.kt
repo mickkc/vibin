@@ -391,7 +391,7 @@ fun Responses.Builder.errorResponse(errorDtoType: ErrorDtoType, description: Str
 fun Responses.Builder.notFoundResponse(name: String)
     = errorResponse(ErrorDtoType.NOT_FOUND, "$name not found")
 fun Responses.Builder.missingParameterResponse(name: String)
-    = errorResponse(ErrorDtoType.NOT_FOUND, "Parameter '$name' is missing", "parameterName" to name)
+    = errorResponse(ErrorDtoType.MISSING_PARAMETER, "Parameter '$name' is missing", "parameterName" to name)
 fun Responses.Builder.invalidParameterResponse(name: String, explanation: String)
     = errorResponse(ErrorDtoType.INVALID_PARAMETER, "Parameter '$name' is invalid: $explanation", "parameterName" to name)
 fun Responses.Builder.unauthorizedResponse(reason: String)
