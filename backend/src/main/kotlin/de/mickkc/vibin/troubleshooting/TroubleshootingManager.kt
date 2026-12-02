@@ -28,7 +28,8 @@ object TroubleshootingManager {
         StorageSpaceChecker,
         EnvironmentVariableChecker,
         FfmpegChecker,
-        FfprobeChecker
+        FfprobeChecker,
+        ChromeDriverChecker
     )
 
     val translator = Translator("messages_status")
