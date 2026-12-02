@@ -1,5 +1,6 @@
 package de.mickkc.vibin.troubleshooting
 
+import de.mickkc.vibin.troubleshooting.impl.ChromeDriverChecker
 import de.mickkc.vibin.troubleshooting.impl.DatabaseConnectionChecker
 import de.mickkc.vibin.troubleshooting.impl.EnvironmentVariableChecker
 import de.mickkc.vibin.troubleshooting.impl.ExternalUrlChecker
@@ -13,8 +14,11 @@ import de.mickkc.vibin.troubleshooting.impl.TrackDirectoryChecker
 import de.mickkc.vibin.troubleshooting.impl.UploadDirectoryChecker
 import de.mickkc.vibin.troubleshooting.impl.serverversion.ServerVersionChecker
 import de.mickkc.vibin.utils.Translator
+import org.slf4j.LoggerFactory
 
 object TroubleshootingManager {
+
+    private val logger = LoggerFactory.getLogger(TroubleshootingManager::class.java)
 
     private val checkers = listOf(
         ServerVersionChecker,
@@ -35,6 +39,37 @@ object TroubleshootingManager {
     val translator = Translator("messages_status")
 
     suspend fun checkAll(): List<CheckResult> {
-        return checkers.mapNotNull { it.performCheck() }
+        return checkers.mapNotNull {
+            try {
+                it.performCheck()
+            }
+            catch (e: Exception) {
+                logger.error("Error checking ${it.name}.", e)
+                CheckResult(
+                    name = it.name,
+                    state = CheckResultState.Error,
+                    type = CheckResultMessageType.ErrorWhileChecking,
+                    args = listOf(e.message ?: "Unknown error")
+                )
+            }
+        }
+    }
+
+    suspend fun checkById(id: String): CheckResult? {
+        val checker = checkers.firstOrNull { it.name == id }
+            ?: return null
+
+        return try {
+            checker.check()
+        }
+        catch (e: Exception) {
+            logger.error("Error checking $id.", e)
+            CheckResult(
+                name = id,
+                state = CheckResultState.Error,
+                type = CheckResultMessageType.ErrorWhileChecking,
+                args = listOf(e.message ?: "Unknown error")
+            )
+        }
     }
 }

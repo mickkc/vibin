@@ -36,7 +36,8 @@ enum class CheckResultMessageType {
     MissingOrInvalidEnv,
     EnvSuccess,
     ProgramAvailable,
-    ProgramNotAvailable
+    ProgramNotAvailable,
+    ErrorWhileChecking
 }
 
 data class CheckResult(
@@ -51,5 +52,5 @@ data class CheckResult(
     fun formatMessage(lang: String): String
         = TroubleshootingManager.translator.getTranslation(lang, "status.${type.name.lowercase()}", *args.toTypedArray())
 
-    fun toDto(lang: String) = TroubleshootingDto(state, formatName(lang), formatMessage(lang))
+    fun toDto(lang: String) = TroubleshootingDto(name, state, formatName(lang), formatMessage(lang))
 }

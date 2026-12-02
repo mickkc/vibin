@@ -51,6 +51,37 @@ fun Application.configureTroubleshootingRoutes()  = routing {
             }
         }
 
+        getP("/api/troubleshooting/check/{id}") {
+            val user = call.getUser()
+                ?: unauthorized()
+
+            if (!user.isAdmin)
+                forbidden("Only admins can view troubleshooting checks.")
+
+            val language = call.getStringOrDefault("lang", "en")
+
+            val id = call.getStringParameter("id")
+
+            val check = TroubleshootingManager.checkById(id)
+                ?: notFound()
+
+            call.respond(check.toDto(language))
+        }.describe {
+            operationId = "runStatusChecker"
+            summary = "Run a specific status checker"
+            description = "This endpoint can only be called by administrators."
+            tag("Status")
+            parameters {
+                p("id", "flyway_status")
+                q("lang", "en", required = false,
+                    description = "Language code, falls back to english when the language is not found.")
+            }
+            authResponses {
+                successResponse<TroubleshootingDto>("The performed check")
+                notFoundResponse("Checker")
+            }
+        }
+
         getP("/api/troublshooting/mail/test") {
             val user = call.getUser()
                 ?: unauthorized()

@@ -7,6 +7,9 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class TroubleshootingDto(
 
+    @JsonSchema.Example("\"flyway_status\"")
+    val id: String,
+
     @JsonSchema.Example("\"Success\"")
     val state: CheckResultState,
 
