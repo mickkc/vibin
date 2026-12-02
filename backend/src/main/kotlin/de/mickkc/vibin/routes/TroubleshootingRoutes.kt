@@ -8,7 +8,12 @@ import io.ktor.server.auth.*
 import io.ktor.server.response.*
 import io.ktor.server.routing.*
 import io.ktor.server.routing.openapi.*
+import io.ktor.server.websocket.webSocket
 import io.ktor.utils.io.*
+import io.ktor.websocket.Frame
+import io.ktor.websocket.readText
+import kotlinx.coroutines.channels.consumeEach
+import org.slf4j.LoggerFactory
 import kotlin.collections.map
 
 @OptIn(ExperimentalKtorApi::class)
@@ -48,5 +53,31 @@ fun Application.configureTroubleshootingRoutes()  = routing {
         responses {
             successResponse<String>("A verification string")
         }
+    }
+
+    webSocket("/api/troubleshooting/ws") {
+
+        val logger = LoggerFactory.getLogger("Troubleshooting WebSocket")
+
+        try {
+            incoming.consumeEach { frame ->
+                if (frame is Frame.Text) {
+                    val text = frame.readText().trim()
+                    logger.info("Received text '$text'")
+                    outgoing.send(Frame.Text("$text OK"))
+                }
+            }
+        }
+        catch (e: Exception) {
+            logger.info("Error in troubleshooting WebSocket.", e)
+        }
+        finally {
+            logger.info("Closing troubleshooting Websocket.")
+        }
+    }.describe {
+        operationId = "troubleshootWebSockets"
+        summary = "Check if websockets work"
+        description = "Responds to every text frame with `<original text> OK`."
+        tag("Status")
     }
 }
