@@ -6,9 +6,10 @@ import java.io.File
 
 object ChromeUtils {
 
-    private val chromiumDriverFile = EnvUtil.getOrNull(CHROME_BINARY_PATH)
-        ?.takeIf { it.isNotEmpty() }
-        ?.let { File(it) }
+    private val chromiumDriverFile
+        get() = EnvUtil.getOrNull(CHROME_BINARY_PATH)
+            ?.takeIf { it.isNotEmpty() }
+            ?.let { File(it) }
 
     val isAvailable
         get() = chromiumDriverFile?.let { it.exists() && it.isFile && it.canExecute() } ?: false

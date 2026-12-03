@@ -9,7 +9,7 @@ import de.mickkc.vibin.db.UserEntity
 import de.mickkc.vibin.mail.MailLayout
 import de.mickkc.vibin.mail.MailSender
 import de.mickkc.vibin.mail.MailThread
-import de.mickkc.vibin.mail.VerifyMailContent
+import de.mickkc.vibin.mail.TextMailContent
 import de.mickkc.vibin.repos.SecurityRepo
 import de.mickkc.vibin.templates.TemplateTranslator
 import de.mickkc.vibin.utils.RateLimiter
@@ -76,7 +76,7 @@ object MailVerificationManager {
                             url = "$externalUrl/api/mail/verify?tk=$verificationToken"
                         )
                         content {
-                            insert(VerifyMailContent()) {}
+                            insert(TextMailContent("mails.verify.body")) {}
                         }
                     }
                 }
