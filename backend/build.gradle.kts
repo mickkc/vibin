@@ -53,6 +53,7 @@ dependencies {
     implementation(libs.kotlinx.html.jvm)
     implementation(libs.kotlin.css)
     implementation(libs.selenium.java)
+    implementation(libs.jsoup)
 
     implementation(libs.angus.mail)
 
@@ -70,7 +71,7 @@ dependencies {
 
     testImplementation(libs.ktor.server.test.host)
     testImplementation(libs.kotlin.test.junit)
-    testImplementation(libs.jsoup)
+    //testImplementation(libs.jsoup)
     testImplementation(libs.ph.css)
 }
 
