@@ -10,6 +10,7 @@ import io.ktor.client.call.body
 import io.ktor.client.engine.cio.CIO
 import io.ktor.client.plugins.UserAgent
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
+import io.ktor.client.request.accept
 import io.ktor.client.request.get
 import io.ktor.client.request.parameter
 import io.ktor.client.statement.bodyAsText
@@ -90,7 +91,9 @@ class GeniusScrapingProvider : LyricsSearchProvider, RateLimitedClient(Ratelimit
 
     suspend fun getLyricsContent(id: String): String? {
         try {
-            val response = client.get("https://genius.com/${id.removePrefix("/")}")
+            val response = client.get("https://genius.com/${id.removePrefix("/")}") {
+                accept(ContentType.Text.Html)
+            }
 
             if (!response.status.isSuccess()) {
                 logger.error("Error requesting lyric content from Genius: ${response.status.value} - ${response.status.description}\n${response.bodyAsText()}")
@@ -104,9 +107,9 @@ class GeniusScrapingProvider : LyricsSearchProvider, RateLimitedClient(Ratelimit
                 return null
             }
 
-            val lyricsContent = doc.select("[data-lyrics-container=\"true\"]").single()
+            val lyricsContent = doc.select("[data-lyrics-container=\"true\"]").singleOrNull()
 
-            return lyricsContent.ownText()
+            return lyricsContent?.wholeOwnText()
         }
         catch (e: Exception) {
             logger.error("Error fetching lyrics content from Genius.", e)
