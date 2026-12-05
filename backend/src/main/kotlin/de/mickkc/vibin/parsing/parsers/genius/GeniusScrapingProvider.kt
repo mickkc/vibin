@@ -107,9 +107,14 @@ class GeniusScrapingProvider : LyricsSearchProvider, RateLimitedClient(Ratelimit
                 return null
             }
 
-            val lyricsContent = doc.select("[data-lyrics-container=\"true\"]").singleOrNull()
+            val lyricsContent = doc
+                .select("[data-lyrics-container=\"true\"]")
+                .joinToString("\n") { it.wholeText().trim() }
+                .takeIf { it.isNotBlank() }
+                ?.replace(Regex("^\\d+ Contributors?\\s*.+ Lyrics"), "")
+                ?.trim()
 
-            return lyricsContent?.wholeOwnText()
+            return lyricsContent
         }
         catch (e: Exception) {
             logger.error("Error fetching lyrics content from Genius.", e)
