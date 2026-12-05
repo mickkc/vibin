@@ -62,7 +62,7 @@ class GeniusScrapingProvider : LyricsSearchProvider, RateLimitedClient(Ratelimit
                     artistName = t.artist_names,
                     albumName = null,
                     content = null,
-                    id = t.path,
+                    id = t.path.removePrefix("/"),
                     synced = false,
                     duration = null
                 )
@@ -91,7 +91,7 @@ class GeniusScrapingProvider : LyricsSearchProvider, RateLimitedClient(Ratelimit
 
     override suspend fun getContentById(id: String): String? {
         try {
-            val response = client.get("https://genius.com/${id.removePrefix("/")}") {
+            val response = client.get("https://genius.com/$id") {
                 accept(ContentType.Text.Html)
             }
 
