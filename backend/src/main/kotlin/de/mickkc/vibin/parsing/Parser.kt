@@ -3,6 +3,7 @@ package de.mickkc.vibin.parsing
 import de.mickkc.vibin.db.UserEntity
 import de.mickkc.vibin.parsing.parsers.*
 import de.mickkc.vibin.parsing.parsers.deezer.DeezerProvider
+import de.mickkc.vibin.parsing.parsers.genius.GeniusScrapingProvider
 import de.mickkc.vibin.parsing.parsers.itunes.ItunesProvider
 import de.mickkc.vibin.parsing.parsers.lastfm.LastFmProvider
 import de.mickkc.vibin.parsing.parsers.lrclib.LrcLibProvider
@@ -89,7 +90,8 @@ object Parser {
     )
 
     val lyricsSearchProviders = mapOf<String, LyricsSearchProvider>(
-        "LrcLib" to LrcLibProvider(client)
+        "LrcLib" to LrcLibProvider(client),
+        "Genius" to GeniusScrapingProvider()
     )
 
     val preParsers = mapOf<String, PreParser>(
@@ -284,6 +286,17 @@ object Parser {
         }
         catch (e: Exception) {
             logger.error("Error searching lyrics for '$query' with provider '$provider': ${e.message}", e)
+            null
+        }
+    }
+
+    suspend fun getLyricsContent(provider: String, id: String, user: UserEntity?): String? {
+        val parser = lyricsSearchProviders[provider]?.takeIf { it.isAvailable(user) } ?: return null
+
+        return try {
+            parser.getContentById(id)
+        } catch (e: Exception) {
+            logger.error("Error getting lyric content for id '$id' from $provider.", e)
             null
         }
     }

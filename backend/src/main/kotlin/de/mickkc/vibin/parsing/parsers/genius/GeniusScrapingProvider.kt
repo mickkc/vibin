@@ -86,10 +86,10 @@ class GeniusScrapingProvider : LyricsSearchProvider, RateLimitedClient(Ratelimit
             ?: return null
 
         if (lyrics.id == null) return null
-        return getLyricsContent(lyrics.id)
+        return getContentById(lyrics.id)
     }
 
-    suspend fun getLyricsContent(id: String): String? {
+    override suspend fun getContentById(id: String): String? {
         try {
             val response = client.get("https://genius.com/${id.removePrefix("/")}") {
                 accept(ContentType.Text.Html)
