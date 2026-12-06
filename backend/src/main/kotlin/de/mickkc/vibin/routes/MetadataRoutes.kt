@@ -90,6 +90,37 @@ fun Application.configureMetadataRoutes() = routing {
             }
         }
 
+        get("/api/metadata/lyrics/{provider}/{id}") {
+            val providerId = call.getStringParameter("provider")
+            val lyricId = call.getStringParameter("id")
+
+            val user = call.getUser()
+                ?: unauthorized()
+
+            val content = Parser.getLyricsContent(providerId, lyricId, user)
+
+            if (content == null) {
+                notFound()
+            }
+            else {
+                call.respondText(content)
+            }
+        }.describe {
+            operationId = "getLyricsContent"
+            summary = "Get lyrics content from a provider by Id"
+            description = "A lyrics provider may respond with an `LyricMetadata` object that does not have any content, " +
+                    "but an Id. This endpoint can be used to load the content when the user requests it."
+            tag("Metadata")
+            parameters {
+                p("provider", "Genius", "The lyric provider's Id")
+                p("id", "abc123", "The lyric's Id on the provider's platform")
+            }
+            authResponses {
+                successResponse<String>("Lyrics content")
+                notFoundResponse("Provider or lyrics")
+            }
+        }
+
         postP("/api/metadata/create", PermissionType.MANAGE_TRACKS) {
             val request = call.receive<CreateMetadataDto>()
             request.validate()

@@ -46,6 +46,7 @@ class LrcLibProvider(val client: HttpClient) : LyricsSearchProvider, RateLimited
                     artistName = it.artistName,
                     albumName = it.albumName,
                     content = content,
+                    id = null,
                     synced = it.syncedLyrics != null,
                     duration = (it.duration * 1000).toLong(),
                 )
