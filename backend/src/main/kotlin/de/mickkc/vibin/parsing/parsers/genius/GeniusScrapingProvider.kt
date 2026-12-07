@@ -72,21 +72,6 @@ class GeniusScrapingProvider : LyricsSearchProvider, RateLimitedClient(Ratelimit
             logger.error("Error searching for lyrics on Genius.", e)
             return null
         }
-
-    }
-
-    override suspend fun searchLyrics(
-        trackName: String,
-        artistName: String,
-        albumName: String,
-        duration: Long,
-        user: UserEntity?
-    ): String? {
-        val lyrics = searchLyrics("$artistName - $trackName", user)?.firstOrNull()
-            ?: return null
-
-        if (lyrics.id == null) return null
-        return getContentById(lyrics.id)
     }
 
     override suspend fun getContentById(id: String): String? {

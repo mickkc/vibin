@@ -7,6 +7,7 @@ import de.mickkc.vibin.parsing.parsers.genius.GeniusScrapingProvider
 import de.mickkc.vibin.parsing.parsers.itunes.ItunesProvider
 import de.mickkc.vibin.parsing.parsers.lastfm.LastFmProvider
 import de.mickkc.vibin.parsing.parsers.lrclib.LrcLibProvider
+import de.mickkc.vibin.parsing.parsers.lrcred.LrcRedProvider
 import de.mickkc.vibin.parsing.parsers.metadata.MetadataProvider
 import de.mickkc.vibin.parsing.parsers.preparser.PreParseException
 import de.mickkc.vibin.parsing.parsers.preparser.PreParser
@@ -91,7 +92,8 @@ object Parser {
 
     val lyricsSearchProviders = mapOf<String, LyricsSearchProvider>(
         "LrcLib" to LrcLibProvider(client),
-        "Genius" to GeniusScrapingProvider()
+        "Genius" to GeniusScrapingProvider(),
+        "lrc.red" to LrcRedProvider(client)
     )
 
     val preParsers = mapOf<String, PreParser>(
