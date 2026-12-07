@@ -9,6 +9,6 @@ data class LyricMetadata(
     val albumName: String?,
     val content: String?,
     val id: String?,
-    val synced: Boolean,
+    val synced: Boolean?,
     val duration: Long?
 )
