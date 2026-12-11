@@ -1,5 +1,5 @@
 name: Pull request
-description: Create a new pull request
+about: Create a new pull request
 body:
 
   - type: textarea
