@@ -1,0 +1,36 @@
+name: Pull request
+description: Create a new pull request
+body:
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: Explain what this PR does.
+      placeholder: |
+        Example:
+          "This PR adds ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: other-details
+    attributes:
+      label: Additional details for reviewers (optional).
+      placeholder: |
+        Additional details and attachments.
+
+  - type: checkboxes
+    id: acknowledgements
+    attributes:
+      label: Acknowledgements
+      description: Your PR will be closed if you haven't done these steps.
+      options:
+        - label: I am okay with my contribution being licensed under the [GPLv3 license](https://codeberg.org/mickkc/vibin/src/branch/main/LICENSE.md).
+          required: true
+        - label: I have read and accept the [Code of conduct](https://codeberg.org/mickkc/vibin/src/branch/main/CODE_OF_CONDUCT.md).
+          required: true
+        - label: "I followed the [AI-Policy](https://codeberg.org/mickkc/vibin/src/branch/main/AI_POLICY.md) (tldr: no AI at all)."
+          required: true
+        - label: I am not an AI agent.
+          required: true
