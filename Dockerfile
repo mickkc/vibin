@@ -47,6 +47,9 @@ ARG INSTALL_CHROMIUM=true
 ENV CHROME_BINARY_PATH=/usr/bin/chromium
 ENV CHROMEDRIVER=/usr/bin/chromedriver
 
+ENV LANG=C.UTF-8
+ENV LC_ALL=C.UTF-8
+
 RUN apk add --no-cache \
     openjdk21-jre \
     ffmpeg
