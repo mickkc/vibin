@@ -86,8 +86,34 @@ object PathUtils {
         )
     }
 
-    @Suppress("SuspiciousCallOnCollectionToAddOrRemovePath") // List items should explicitly be joined into one list
-    private val allowedNameChars = ('a'..'z') + ('A'..'Z') + ('0'..'9') + listOf('-', '_', '.', ' ')
+    /**
+     * List of forbidden characters in file and directory names
+     */
+    private val forbiddenCharsInFileNames = listOf(
+        '/', // Linux
+        '<', '>', ':', '"', '\\', '|', '?', '*' // Windows
+    )
+
+    /**
+     * List of forbidden filenames on Windows (thanks Microslop)
+     */
+    private val forbiddenFilenames = listOf(
+        "CON", "PRN", "AUX", "NUL",
+        "COM1", "COM2", "COM3", "COM4", "COM5", "COM6", "COM7", "COM8", "COM9",
+        "LPT1", "LPT2", "LPT3", "LPT4", "LPT5", "LPT6", "LPT7", "LPT8", "LPT9",
+
+        ".", ".."
+    )
+
+
+    private fun isPrintableChar(c: Char): Boolean {
+        val block = Character.UnicodeBlock.of(c)
+        return !c.isISOControl()
+                && c.isDefined()
+                && block != null
+                && block !== Character.UnicodeBlock.SPECIALS
+    }
+
 
     fun sanitizePath(path: String): String {
         return path.split("/", "\\").joinToString(File.separator) { component ->
@@ -96,7 +122,12 @@ object PathUtils {
     }
 
     fun sanitizePathComponent(component: String): String {
-        return component.map { c -> if (c in allowedNameChars) c else '_' }.joinToString("")
+        return component.let { c ->
+            return@let if (c.uppercase().substringBefore('.') in forbiddenFilenames) "_${c}" else c
+        }.map { c ->
+            return@map if (c in forbiddenCharsInFileNames || !isPrintableChar(c)) '_'
+            else c
+        }.joinToString("")
     }
 
     fun formatFileSize(sizeInBytes: Long): String {
