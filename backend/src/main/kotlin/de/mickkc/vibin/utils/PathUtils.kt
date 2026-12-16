@@ -123,7 +123,7 @@ object PathUtils {
 
     fun sanitizePathComponent(component: String): String {
         return component.let { c ->
-            return@let if (c.uppercase() in forbiddenFilenames) "${c}_" else c
+            return@let if (c.uppercase().substringBefore('.') in forbiddenFilenames) "_${c}" else c
         }.map { c ->
             return@map if (c in forbiddenCharsInFileNames || !isPrintableChar(c)) '_'
             else c
