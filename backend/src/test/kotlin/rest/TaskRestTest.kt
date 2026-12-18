@@ -1,12 +1,15 @@
 package rest
 
 import de.mickkc.vibin.config.EnvUtil
+import de.mickkc.vibin.config.configureWebSockets
 import de.mickkc.vibin.db.SessionState
 import de.mickkc.vibin.db.images.ImageEntity
 import de.mickkc.vibin.dto.TaskDto
 import de.mickkc.vibin.permissions.PermissionType
 import de.mickkc.vibin.repos.*
+import de.mickkc.vibin.routes.configureTaskRoutes
 import de.mickkc.vibin.tasks.TaskManager
+import de.mickkc.vibin.tasks.Tasks
 import de.mickkc.vibin.tasks.impl.*
 import de.mickkc.vibin.utils.DateTimeUtils
 import io.ktor.client.call.*
@@ -21,7 +24,9 @@ import kotlin.io.path.deleteExisting
 import kotlin.test.*
 import kotlin.time.Duration.Companion.days
 
-class TaskRestTest {
+class TaskRestTest : BaseTestClass(
+    modules = { Tasks.configure(); configureWebSockets(); configureTaskRoutes() }
+) {
 
     // region Get
 
@@ -158,7 +163,7 @@ class TaskRestTest {
 
         val before = DateTimeUtils.now()
 
-        val taskId = TaskManager.getTasks().first().id
+        val taskId = "delete_unused_images"
         val response = client.post("/api/tasks/$taskId/run")
 
         val after = DateTimeUtils.now()
@@ -179,7 +184,7 @@ class TaskRestTest {
             PermissionType.MANAGE_TASKS to false
         )
 
-        val taskId = TaskManager.getTasks().first().id
+        val taskId = "delete_unused_images"
         val response = client.post("/api/tasks/$taskId/run") {
             bearerAuth(token)
         }

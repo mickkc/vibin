@@ -5,6 +5,7 @@ import de.mickkc.vibin.db.UserEntity
 import de.mickkc.vibin.db.security.EmailVerificationTokenEntity
 import de.mickkc.vibin.permissions.PermissionType
 import de.mickkc.vibin.repos.SecurityRepo
+import de.mickkc.vibin.routes.configureSecurityRoutes
 import de.mickkc.vibin.security.MailVerificationManager
 import de.mickkc.vibin.settings.Settings
 import de.mickkc.vibin.settings.server.VerificationMailExpirationDuration
@@ -14,15 +15,17 @@ import io.ktor.client.request.forms.*
 import io.ktor.client.statement.*
 import io.ktor.http.*
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
+import utils.BaseTestClass
 import utils.MailTestUtils
 import utils.UserTestUtils
 import utils.UserTestUtils.getAdminUser
 import utils.UserTestUtils.setUserEmail
 import utils.UserTestUtils.setUserEmailVerified
-import utils.testApp
 import kotlin.test.*
 
-class EmailVerificationRestTest {
+class EmailVerificationRestTest : BaseTestClass(
+    modules = { configureSecurityRoutes() }
+) {
 
     private fun expireVerificationToken(token: String) = transaction {
         EmailVerificationTokenEntity.findById(CryptoUtil.hashToken(token))?.let {

@@ -4,7 +4,7 @@ import de.mickkc.vibin.config.EnvUtil
 import de.mickkc.vibin.troubleshooting.CheckResultMessageType
 import de.mickkc.vibin.troubleshooting.CheckResultState
 import de.mickkc.vibin.troubleshooting.impl.ImageCacheDirectoryChecker
-import utils.testApp
+import kotlinx.coroutines.runBlocking
 import java.nio.file.attribute.PosixFilePermissions
 import kotlin.io.path.absolutePathString
 import kotlin.io.path.createTempDirectory
@@ -15,7 +15,7 @@ import kotlin.test.assertEquals
 class ImageCacheDirectoryCheckerTest {
 
     @Test
-    fun testImageCacheDirectoryChecker_DoesNotExist() = testApp { _ ->
+    fun testImageCacheDirectoryChecker_DoesNotExist() = runBlocking {
         EnvUtil.addOverride(EnvUtil.IMAGE_CACHE_DIR, "/does/not/exist")
 
         val result = ImageCacheDirectoryChecker.check()
@@ -26,7 +26,7 @@ class ImageCacheDirectoryCheckerTest {
     }
 
     @Test
-    fun testImageCacheDirectoryChecker_NotReadable() = testApp { _ ->
+    fun testImageCacheDirectoryChecker_NotReadable() = runBlocking {
         val dir = createTempDirectory("image-cache", PosixFilePermissions.asFileAttribute(
             PosixFilePermissions.fromString("---------")
         ))
@@ -41,7 +41,7 @@ class ImageCacheDirectoryCheckerTest {
     }
 
     @Test
-    fun testImageCacheDirectoryChecker_NotWritable() = testApp { _ ->
+    fun testImageCacheDirectoryChecker_NotWritable() = runBlocking {
         val dir = createTempDirectory("image-cache", PosixFilePermissions.asFileAttribute(
             PosixFilePermissions.fromString("r--r--r--")
         ))
@@ -56,7 +56,7 @@ class ImageCacheDirectoryCheckerTest {
     }
 
     @Test
-    fun testImageCacheDirectoryChecker_IsFile() = testApp { _ ->
+    fun testImageCacheDirectoryChecker_IsFile() = runBlocking {
         val dir = createTempFile("image-cache")
 
         EnvUtil.addOverride(EnvUtil.IMAGE_CACHE_DIR, dir.absolutePathString())
@@ -69,7 +69,7 @@ class ImageCacheDirectoryCheckerTest {
     }
 
     @Test
-    fun testImageCacheDirectoryChecker_Valid() = testApp { _ ->
+    fun testImageCacheDirectoryChecker_Valid() = runBlocking {
         val dir = createTempDirectory("image-cache")
 
         EnvUtil.addOverride(EnvUtil.IMAGE_CACHE_DIR, dir.absolutePathString())

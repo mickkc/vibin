@@ -20,7 +20,9 @@ import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 
-class WidgetTest {
+class WidgetTest : BaseTestClass(
+    modules = {}
+) {
 
     // region WidgetUtils Tests
 

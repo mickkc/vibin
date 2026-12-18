@@ -1,30 +1,24 @@
 package rest
 
-import io.ktor.client.call.body
-import io.ktor.client.request.bearerAuth
-import io.ktor.client.request.get
-import io.ktor.client.request.parameter
-import io.ktor.client.request.put
-import io.ktor.client.request.setBody
-import io.ktor.http.isSuccess
-import utils.AlbumTestUtils
-import utils.TrackTestUtils
-import utils.UserTestUtils
-import utils.testApp
 import de.mickkc.vibin.dto.PaginatedDto
 import de.mickkc.vibin.dto.albums.AlbumDataDto
 import de.mickkc.vibin.dto.albums.AlbumDto
 import de.mickkc.vibin.dto.albums.AlbumEditDto
 import de.mickkc.vibin.permissions.PermissionType
-import io.ktor.client.statement.bodyAsText
-import io.ktor.http.HttpStatusCode
-import kotlin.test.Test
-import kotlin.test.assertContains
-import kotlin.test.assertEquals
-import kotlin.test.assertFalse
-import kotlin.test.assertTrue
+import de.mickkc.vibin.routes.configureAlbumRoutes
+import io.ktor.client.call.*
+import io.ktor.client.request.*
+import io.ktor.client.statement.*
+import io.ktor.http.*
+import utils.AlbumTestUtils
+import utils.BaseTestClass
+import utils.TrackTestUtils
+import utils.UserTestUtils
+import kotlin.test.*
 
-class AlbumRestTest {
+class AlbumRestTest : BaseTestClass(
+    modules = { configureAlbumRoutes() }
+) {
 
     // region Get
 

@@ -8,6 +8,7 @@ import de.mickkc.vibin.dto.KeyValueDto
 import de.mickkc.vibin.dto.SettingDto
 import de.mickkc.vibin.parsing.MetadataFetchingType
 import de.mickkc.vibin.permissions.PermissionType
+import de.mickkc.vibin.routes.configureSettingRoutes
 import de.mickkc.vibin.settings.Settings
 import de.mickkc.vibin.settings.SettingsCrypto
 import de.mickkc.vibin.settings.server.MetadataLanguage
@@ -25,11 +26,13 @@ import kotlinx.serialization.json.Json
 import org.jetbrains.exposed.v1.core.and
 import org.jetbrains.exposed.v1.core.eq
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
+import utils.BaseTestClass
 import utils.UserTestUtils
-import utils.testApp
 import kotlin.test.*
 
-class SettingRestTest {
+class SettingRestTest : BaseTestClass(
+    modules = { configureSettingRoutes() }
+) {
 
     // region Get Server Settings
 

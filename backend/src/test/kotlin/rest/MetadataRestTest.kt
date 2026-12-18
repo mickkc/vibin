@@ -1,35 +1,25 @@
 package rest
 
-import io.ktor.client.call.body
-import io.ktor.client.request.bearerAuth
-import io.ktor.client.request.post
-import io.ktor.client.request.setBody
-import io.ktor.http.isSuccess
-import kotlinx.serialization.Serializable
-import utils.AlbumTestUtils
-import utils.ArtistTestUtils
-import utils.TagTestUtils
-import utils.UserTestUtils
-import utils.testApp
-import de.mickkc.vibin.dto.artists.ArtistDto
 import de.mickkc.vibin.dto.CreateMetadataDto
 import de.mickkc.vibin.dto.albums.AlbumDto
+import de.mickkc.vibin.dto.artists.ArtistDto
 import de.mickkc.vibin.dto.tags.TagDto
 import de.mickkc.vibin.permissions.PermissionType
 import de.mickkc.vibin.repos.AlbumRepo
 import de.mickkc.vibin.repos.ArtistRepo
 import de.mickkc.vibin.repos.TagRepo
-import io.ktor.client.statement.bodyAsText
-import io.ktor.http.HttpStatusCode
-import kotlin.test.Test
-import kotlin.test.assertContains
-import kotlin.test.assertEquals
-import kotlin.test.assertFalse
-import kotlin.test.assertNotNull
-import kotlin.test.assertNull
-import kotlin.test.assertTrue
+import de.mickkc.vibin.routes.configureMetadataRoutes
+import io.ktor.client.call.*
+import io.ktor.client.request.*
+import io.ktor.client.statement.*
+import io.ktor.http.*
+import kotlinx.serialization.Serializable
+import utils.*
+import kotlin.test.*
 
-class MetadataRestTest {
+class MetadataRestTest : BaseTestClass(
+    modules = { configureMetadataRoutes() }
+) {
 
     @Serializable
     private data class CreateMetadataResponse(

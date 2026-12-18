@@ -9,6 +9,7 @@ import de.mickkc.vibin.dto.tags.TagDto
 import de.mickkc.vibin.dto.tracks.MinimalTrackDto
 import de.mickkc.vibin.repos.ListenRepo
 import de.mickkc.vibin.repos.SettingsRepo
+import de.mickkc.vibin.routes.configureStatisticRoutes
 import de.mickkc.vibin.settings.user.ShowActivitiesToOthers
 import de.mickkc.vibin.utils.DateTimeUtils
 import io.ktor.client.call.*
@@ -18,7 +19,9 @@ import kotlinx.serialization.Serializable
 import utils.*
 import kotlin.test.*
 
-class StatisticRestTest {
+class StatisticRestTest : BaseTestClass(
+    modules = { configureStatisticRoutes() }
+) {
 
     @Serializable
     private data class SuccessResponse(

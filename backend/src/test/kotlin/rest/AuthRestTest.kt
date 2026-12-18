@@ -2,23 +2,22 @@ package rest
 
 import de.mickkc.vibin.config.EnvUtil
 import de.mickkc.vibin.db.SessionEntity
-import io.ktor.client.call.*
-import io.ktor.client.request.*
-import io.ktor.http.*
-import utils.testApp
 import de.mickkc.vibin.dto.LoginResultDto
 import de.mickkc.vibin.repos.SessionRepo
+import de.mickkc.vibin.routes.configureAuthRoutes
 import de.mickkc.vibin.utils.DateTimeUtils
-import io.ktor.client.statement.bodyAsText
+import io.ktor.client.call.*
+import io.ktor.client.request.*
+import io.ktor.client.statement.*
+import io.ktor.http.*
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
-import kotlin.test.Test
-import kotlin.test.assertContains
-import kotlin.test.assertEquals
-import kotlin.test.assertFalse
-import kotlin.test.assertTrue
+import utils.BaseTestClass
+import kotlin.test.*
 import kotlin.time.Duration.Companion.days
 
-class AuthRestTest {
+class AuthRestTest : BaseTestClass(
+    modules = { configureAuthRoutes() }
+) {
 
     @Test
     fun testLogin() = testApp { client ->

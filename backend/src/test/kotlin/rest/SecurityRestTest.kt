@@ -12,6 +12,8 @@ import de.mickkc.vibin.dto.LoginResultDto
 import de.mickkc.vibin.repos.SecurityRepo
 import de.mickkc.vibin.repos.SessionRepo
 import de.mickkc.vibin.repos.SettingsRepo
+import de.mickkc.vibin.routes.configureAuthRoutes
+import de.mickkc.vibin.routes.configureSecurityRoutes
 import de.mickkc.vibin.security.LoginNotificationManager
 import de.mickkc.vibin.settings.Settings
 import de.mickkc.vibin.settings.server.LoginNotificationTokenValidity
@@ -25,10 +27,12 @@ import io.ktor.http.*
 import org.jetbrains.exposed.v1.core.eq
 import org.jetbrains.exposed.v1.jdbc.selectAll
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
-import utils.testApp
+import utils.BaseTestClass
 import kotlin.test.*
 
-class SecurityRestTest {
+class SecurityRestTest : BaseTestClass(
+    modules = { configureSecurityRoutes(); configureAuthRoutes() }
+) {
 
     private fun adminUser(): UserEntity = transaction { UserEntity.findById(1)!! }
 

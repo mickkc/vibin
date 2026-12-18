@@ -7,6 +7,7 @@ import de.mickkc.vibin.repos.ListenTrackingRepo
 import de.mickkc.vibin.repos.PlaylistTrackRepo
 import de.mickkc.vibin.repos.TrackRepo
 import de.mickkc.vibin.repos.UserRepo
+import de.mickkc.vibin.routes.configureTrackRoutes
 import de.mickkc.vibin.utils.DateTimeUtils
 import io.ktor.client.call.*
 import io.ktor.client.request.*
@@ -15,7 +16,9 @@ import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import utils.*
 import kotlin.test.*
 
-class BatchEditRestTest {
+class BatchEditRestTest : BaseTestClass(
+    modules = { configureTrackRoutes() }
+) {
 
     private fun makeDto(
         trackIds: List<Long>? = null,

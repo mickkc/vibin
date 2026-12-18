@@ -10,6 +10,8 @@ import de.mickkc.vibin.dto.tracks.TrackEditDto
 import de.mickkc.vibin.permissions.PermissionType
 import de.mickkc.vibin.repos.LyricsRepo
 import de.mickkc.vibin.repos.TrackRepo
+import de.mickkc.vibin.routes.configureStreamRoutes
+import de.mickkc.vibin.routes.configureTrackRoutes
 import de.mickkc.vibin.utils.AccessCryptoUtil
 import de.mickkc.vibin.utils.PathUtils
 import io.ktor.client.call.*
@@ -23,7 +25,9 @@ import kotlin.io.path.absolutePathString
 import kotlin.io.path.createTempDirectory
 import kotlin.test.*
 
-class TrackRestTest {
+class TrackRestTest : BaseTestClass(
+    modules = { configureTrackRoutes(); configureStreamRoutes() }
+) {
 
     @Serializable
     private data class LyricsResponse(

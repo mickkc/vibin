@@ -14,7 +14,9 @@ import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
-class RecentlyListenedWidgetTest {
+class RecentlyListenedWidgetTest : BaseTestClass(
+    modules = {}
+) {
 
     @Test
     fun testRecentlyListenedToTracksWidget() = testApp { _ ->

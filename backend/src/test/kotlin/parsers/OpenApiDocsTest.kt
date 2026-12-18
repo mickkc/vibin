@@ -1,16 +1,19 @@
 package parsers
 
+import de.mickkc.vibin.config.configureOpenApi
 import io.ktor.client.request.*
 import io.ktor.client.statement.*
 import io.ktor.http.*
 import kotlinx.serialization.json.Json
 import org.junit.jupiter.api.assertDoesNotThrow
+import utils.BaseTestClass
 import utils.WidgetTestUtils
-import utils.testApp
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-class OpenApiDocsTest {
+class OpenApiDocsTest : BaseTestClass(
+    modules = { configureOpenApi() }
+) {
 
     @Test
     fun testOpenApiDocs_ServesJson() = testApp { client ->

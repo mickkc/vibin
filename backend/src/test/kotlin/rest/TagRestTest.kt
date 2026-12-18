@@ -1,22 +1,21 @@
 package rest
 
-import io.ktor.client.call.*
-import io.ktor.client.request.*
-import io.ktor.http.*
-import utils.TagTestUtils
-import utils.UserTestUtils
-import utils.testApp
 import de.mickkc.vibin.dto.tags.TagDto
 import de.mickkc.vibin.dto.tags.TagEditDto
 import de.mickkc.vibin.permissions.PermissionType
-import io.ktor.client.statement.bodyAsText
-import kotlin.test.Test
-import kotlin.test.assertContains
-import kotlin.test.assertEquals
-import kotlin.test.assertFalse
-import kotlin.test.assertTrue
+import de.mickkc.vibin.routes.configureTagRoutes
+import io.ktor.client.call.*
+import io.ktor.client.request.*
+import io.ktor.client.statement.*
+import io.ktor.http.*
+import utils.BaseTestClass
+import utils.TagTestUtils
+import utils.UserTestUtils
+import kotlin.test.*
 
-class TagRestTest {
+class TagRestTest : BaseTestClass(
+    modules = { configureTagRoutes() }
+) {
 
     // region Get
 

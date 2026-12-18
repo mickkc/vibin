@@ -4,7 +4,7 @@ import de.mickkc.vibin.config.EnvUtil
 import de.mickkc.vibin.troubleshooting.CheckResultMessageType
 import de.mickkc.vibin.troubleshooting.CheckResultState
 import de.mickkc.vibin.troubleshooting.impl.UploadDirectoryChecker
-import utils.testApp
+import kotlinx.coroutines.runBlocking
 import java.nio.file.attribute.PosixFilePermissions
 import kotlin.io.path.absolutePathString
 import kotlin.io.path.createTempDirectory
@@ -15,7 +15,7 @@ import kotlin.test.assertEquals
 class UploadDirectoryCheckerTest {
 
     @Test
-    fun testUploadDirectoryChecker_DoesNotExist() = testApp { _ ->
+    fun testUploadDirectoryChecker_DoesNotExist() = runBlocking {
         EnvUtil.addOverride(EnvUtil.UPLOADS_DIR, "/does/not/exist")
 
         val result = UploadDirectoryChecker.check()
@@ -26,7 +26,7 @@ class UploadDirectoryCheckerTest {
     }
 
     @Test
-    fun testUploadDirectoryChecker_NotReadable() = testApp { _ ->
+    fun testUploadDirectoryChecker_NotReadable() = runBlocking {
         val dir = createTempDirectory("uploads", PosixFilePermissions.asFileAttribute(
             PosixFilePermissions.fromString("---------")
         ))
@@ -41,7 +41,7 @@ class UploadDirectoryCheckerTest {
     }
 
     @Test
-    fun testUploadDirectoryChecker_NotWritable() = testApp { _ ->
+    fun testUploadDirectoryChecker_NotWritable() = runBlocking {
         val dir = createTempDirectory("uploads", PosixFilePermissions.asFileAttribute(
             PosixFilePermissions.fromString("r--r--r--")
         ))
@@ -56,7 +56,7 @@ class UploadDirectoryCheckerTest {
     }
 
     @Test
-    fun testUploadDirectoryChecker_IsFile() = testApp { _ ->
+    fun testUploadDirectoryChecker_IsFile() = runBlocking {
         val dir = createTempFile("uploads")
 
         EnvUtil.addOverride(EnvUtil.UPLOADS_DIR, dir.absolutePathString())
@@ -69,7 +69,7 @@ class UploadDirectoryCheckerTest {
     }
 
     @Test
-    fun testUploadDirectoryChecker_Valid() = testApp { _ ->
+    fun testUploadDirectoryChecker_Valid() = runBlocking {
         val dir = createTempDirectory("uploads")
 
         EnvUtil.addOverride(EnvUtil.UPLOADS_DIR, dir.absolutePathString())

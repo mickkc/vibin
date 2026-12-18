@@ -7,16 +7,19 @@ import de.mickkc.vibin.dto.users.UserEditDto
 import de.mickkc.vibin.permissions.PermissionType
 import de.mickkc.vibin.repos.UserRepo
 import de.mickkc.vibin.routes.PaginatedSearchParams
+import de.mickkc.vibin.routes.configureUserRoutes
 import io.ktor.client.call.*
 import io.ktor.client.request.*
 import io.ktor.client.statement.*
 import io.ktor.http.*
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
+import utils.BaseTestClass
 import utils.UserTestUtils
-import utils.testApp
 import kotlin.test.*
 
-class UserRestTest {
+class UserRestTest : BaseTestClass(
+    modules = { configureUserRoutes() }
+) {
 
     @Test
     fun testGetUsers() = testApp { client ->

@@ -1,26 +1,23 @@
 package rest
 
-import io.ktor.client.call.*
-import io.ktor.client.request.*
-import io.ktor.http.*
-import utils.ArtistTestUtils
-import utils.UserTestUtils
-import utils.testApp
-import de.mickkc.vibin.dto.artists.ArtistDto
 import de.mickkc.vibin.dto.PaginatedDto
+import de.mickkc.vibin.dto.artists.ArtistDto
 import de.mickkc.vibin.dto.artists.ArtistEditData
 import de.mickkc.vibin.permissions.PermissionType
 import de.mickkc.vibin.repos.ArtistRepo
-import io.ktor.client.statement.bodyAsText
-import kotlin.test.Test
-import kotlin.test.assertContains
-import kotlin.test.assertEquals
-import kotlin.test.assertFalse
-import kotlin.test.assertNotNull
-import kotlin.test.assertNull
-import kotlin.test.assertTrue
+import de.mickkc.vibin.routes.configureArtistRoutes
+import io.ktor.client.call.*
+import io.ktor.client.request.*
+import io.ktor.client.statement.*
+import io.ktor.http.*
+import utils.ArtistTestUtils
+import utils.BaseTestClass
+import utils.UserTestUtils
+import kotlin.test.*
 
-class ArtistRestTest {
+class ArtistRestTest : BaseTestClass(
+    modules = { configureArtistRoutes() }
+) {
 
     // region Get
 

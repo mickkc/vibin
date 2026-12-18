@@ -1,27 +1,25 @@
 package rest
 
-import io.ktor.client.call.body
-import io.ktor.client.request.bearerAuth
-import io.ktor.client.request.delete
-import io.ktor.client.request.get
-import io.ktor.client.request.parameter
-import io.ktor.client.request.post
-import io.ktor.client.request.put
-import io.ktor.http.isSuccess
-import utils.PlaylistTestUtils
-import utils.TrackTestUtils
-import utils.UserTestUtils
-import utils.testApp
 import de.mickkc.vibin.dto.playlists.PlaylistDto
 import de.mickkc.vibin.dto.playlists.PlaylistTrackDto
 import de.mickkc.vibin.permissions.PermissionType
 import de.mickkc.vibin.repos.PlaylistTrackRepo
+import de.mickkc.vibin.routes.configurePlaylistTrackRoutes
+import io.ktor.client.call.*
+import io.ktor.client.request.*
+import io.ktor.http.*
+import utils.BaseTestClass
+import utils.PlaylistTestUtils
+import utils.TrackTestUtils
+import utils.UserTestUtils
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
-class PlaylistTrackRestTest {
+class PlaylistTrackRestTest : BaseTestClass(
+    modules = { configurePlaylistTrackRoutes() }
+) {
 
     // region Add Track to Playlist
 
