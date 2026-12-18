@@ -1,30 +1,24 @@
 package utils
 
-import de.mickkc.vibin.config.allTables
 import de.mickkc.vibin.config.configureSecurity
 import de.mickkc.vibin.config.configureSerialization
 import de.mickkc.vibin.config.configureStatusPages
-import io.ktor.client.HttpClient
-import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
-import io.ktor.client.plugins.defaultRequest
-import io.ktor.client.request.bearerAuth
-import io.ktor.http.ContentType
-import io.ktor.http.contentType
-import io.ktor.serialization.gson.gson
-import io.ktor.server.application.Application
-import io.ktor.server.application.log
-import io.ktor.server.testing.TestApplicationBuilder
-import io.ktor.server.testing.testApplication
+import io.ktor.client.*
+import io.ktor.client.plugins.*
+import io.ktor.client.plugins.contentnegotiation.*
+import io.ktor.client.request.*
+import io.ktor.http.*
+import io.ktor.serialization.gson.*
+import io.ktor.server.application.*
+import io.ktor.server.testing.*
 import kotlinx.coroutines.runBlocking
-import org.jetbrains.exposed.v1.core.Table
 
 open class BaseTestClass(
-    val tables: Array<Table> = allTables,
     val modules: (Application.() -> Unit)? = null
 ) {
 
     fun testApp(addDefaultAuthHeader: Boolean = true, test: suspend TestApplicationBuilder.(HttpClient) -> Unit) = testApplication {
-        initTestDb(tables)
+        initTestDb()
         application {
             if (modules == null) {
                 testModule()

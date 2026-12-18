@@ -13,7 +13,6 @@ import de.mickkc.vibin.settings.server.AlbumMetadataFetchType
 import de.mickkc.vibin.settings.server.ArtistMetadataFetchType
 import de.mickkc.vibin.settings.server.LyricsMetadataSource
 import io.ktor.server.application.*
-import org.jetbrains.exposed.v1.core.Table
 import org.jetbrains.exposed.v1.jdbc.Database
 import org.jetbrains.exposed.v1.jdbc.SchemaUtils
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
@@ -21,11 +20,11 @@ import java.util.*
 
 val testToken = "test-token"
 
-fun initTestDb(tables: Array<Table> = allTables) {
+fun initTestDb() {
     val testId = UUID.randomUUID().toString()
     Database.connect("jdbc:h2:mem:test-$testId;DB_CLOSE_DELAY=-1;", driver = "org.h2.Driver")
     transaction {
-        SchemaUtils.create(*tables)
+        SchemaUtils.create(*allTables)
     }
 
     EnvUtil.addOverride(EnvUtil.DEFAULT_ADMIN_PASSWORD, "admin")
