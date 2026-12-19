@@ -12,15 +12,13 @@ import de.mickkc.vibin.settings.user.LastFmUserApiKey
 import de.mickkc.vibin.settings.user.LastFmUserSharedSecret
 import de.mickkc.vibin.settings.user.SpotifyUserClientId
 import de.mickkc.vibin.settings.user.SpotifyUserClientSecret
+import utils.BaseTestClass
 import utils.UserTestUtils
-import utils.testApp
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertFalse
-import kotlin.test.assertNull
-import kotlin.test.assertTrue
+import kotlin.test.*
 
-class ApiCredentialsTest {
+class ApiCredentialsTest : BaseTestClass(
+    modules = {}
+) {
 
     @Test
     fun testLoadUserApiCredentials_HasPermission_IsSetForUser() = testApp(false) {

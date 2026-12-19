@@ -1,16 +1,20 @@
 package troubleshooting
 
 import de.mickkc.vibin.config.EnvUtil
+import de.mickkc.vibin.config.configureWebSockets
+import de.mickkc.vibin.routes.configureTroubleshootingRoutes
 import de.mickkc.vibin.troubleshooting.CheckResultMessageType
 import de.mickkc.vibin.troubleshooting.CheckResultState
 import de.mickkc.vibin.troubleshooting.impl.ExternalUrlChecker
-import io.ktor.server.response.respondText
-import io.ktor.server.routing.get
-import utils.testApp
+import io.ktor.server.response.*
+import io.ktor.server.routing.*
+import utils.BaseTestClass
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-class ExternalUrlCheckerTest {
+class ExternalUrlCheckerTest : BaseTestClass(
+    modules = { configureWebSockets(); configureTroubleshootingRoutes() }
+) {
 
     @Test
     fun testExternalUrlChecker_NoUrl() = testApp { _ ->

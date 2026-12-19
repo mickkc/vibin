@@ -21,7 +21,6 @@ import de.mickkc.vibin.db.widgets.SharedWidgetTable
 import de.mickkc.vibin.db.widgets.WidgetTypeTable
 import org.flywaydb.core.Flyway
 import org.jetbrains.exposed.v1.jdbc.Database
-import org.jetbrains.exposed.v1.jdbc.SchemaUtils
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
 import org.slf4j.LoggerFactory
 
@@ -81,12 +80,6 @@ val allTables = arrayOf(
     TotpMailTable, PendingMailTable,
     EmailVerificationTokenTable
 )
-
-fun createTables() = transaction {
-    SchemaUtils.create(*allTables)
-
-    logger.info("Tables created or already existing")
-}
 
 /**
  * Creates a default admin user with username "Admin".

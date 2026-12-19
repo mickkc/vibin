@@ -4,7 +4,7 @@ import de.mickkc.vibin.config.EnvUtil
 import de.mickkc.vibin.troubleshooting.CheckResultMessageType
 import de.mickkc.vibin.troubleshooting.CheckResultState
 import de.mickkc.vibin.troubleshooting.impl.ChromeDriverChecker
-import utils.testApp
+import kotlinx.coroutines.runBlocking
 import java.nio.file.attribute.PosixFilePermissions
 import kotlin.io.path.absolutePathString
 import kotlin.io.path.createTempDirectory
@@ -15,7 +15,7 @@ import kotlin.test.assertEquals
 class ChromeDriverCheckerTest {
 
     @Test
-    fun testChromeDriverChecker_DoesNotExist() = testApp { _ ->
+    fun testChromeDriverChecker_DoesNotExist() = runBlocking {
         EnvUtil.addOverride(EnvUtil.CHROME_BINARY_PATH, "/does/not/exist")
 
         val result = ChromeDriverChecker.check()
@@ -27,7 +27,7 @@ class ChromeDriverCheckerTest {
     }
 
     @Test
-    fun testChromeDriverChecker_NotExecutable() = testApp { _ ->
+    fun testChromeDriverChecker_NotExecutable() = runBlocking {
         val file = createTempFile("chrome-driver", "bin", PosixFilePermissions.asFileAttribute(
             PosixFilePermissions.fromString("---------")
         ))
@@ -43,7 +43,7 @@ class ChromeDriverCheckerTest {
     }
 
     @Test
-    fun testChromeDriverChecker_IsDir() = testApp { _ ->
+    fun testChromeDriverChecker_IsDir() = runBlocking {
         val dir = createTempDirectory("chrome-driver")
 
         EnvUtil.addOverride(EnvUtil.CHROME_BINARY_PATH, dir.absolutePathString())
@@ -57,7 +57,7 @@ class ChromeDriverCheckerTest {
     }
 
     @Test
-    fun testChromeDriverChecker_Valid() = testApp { _ ->
+    fun testChromeDriverChecker_Valid() = runBlocking {
         val file = createTempFile("chrome-driver", "bin", PosixFilePermissions.asFileAttribute(
             PosixFilePermissions.fromString("rwxrwxrwx")
         ))

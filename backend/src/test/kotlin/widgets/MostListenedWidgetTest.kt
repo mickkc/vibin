@@ -14,7 +14,9 @@ import utils.WidgetTestUtils.testItems
 import utils.WidgetTestUtils.TestItemCheck
 import kotlin.test.Test
 
-class MostListenedWidgetTest {
+class MostListenedWidgetTest : BaseTestClass(
+    modules = {}
+) {
 
     @Test
     fun testMostListenedToTracksWidget() = testApp { _ ->

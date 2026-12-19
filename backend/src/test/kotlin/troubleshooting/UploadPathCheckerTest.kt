@@ -5,11 +5,13 @@ import de.mickkc.vibin.settings.server.UploadPath
 import de.mickkc.vibin.troubleshooting.CheckResultMessageType
 import de.mickkc.vibin.troubleshooting.CheckResultState
 import de.mickkc.vibin.troubleshooting.impl.UploadPathChecker
-import utils.testApp
+import utils.BaseTestClass
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
-class UploadPathCheckerTest {
+class UploadPathCheckerTest : BaseTestClass(
+    modules = {}
+) {
 
     @Test
     fun testUploadPathChecker_ValidTemplate() = testApp { _ ->

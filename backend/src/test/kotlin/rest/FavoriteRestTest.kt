@@ -1,31 +1,21 @@
 package rest
 
-import io.ktor.client.call.body
-import io.ktor.client.request.bearerAuth
-import io.ktor.client.request.delete
-import io.ktor.client.request.get
-import io.ktor.client.request.parameter
-import io.ktor.client.request.put
-import io.ktor.http.isSuccess
-import kotlinx.serialization.Serializable
-import utils.AlbumTestUtils
-import utils.ArtistTestUtils
-import utils.TrackTestUtils
-import utils.UserTestUtils
-import utils.testApp
 import de.mickkc.vibin.db.FavoriteType
 import de.mickkc.vibin.db.tracks.TrackVisibility
 import de.mickkc.vibin.dto.FavoriteDto
 import de.mickkc.vibin.permissions.PermissionType
 import de.mickkc.vibin.repos.FavoriteRepo
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertFalse
-import kotlin.test.assertNotNull
-import kotlin.test.assertNull
-import kotlin.test.assertTrue
+import de.mickkc.vibin.routes.configureFavoriteRoutes
+import io.ktor.client.call.*
+import io.ktor.client.request.*
+import io.ktor.http.*
+import kotlinx.serialization.Serializable
+import utils.*
+import kotlin.test.*
 
-class FavoriteRestTest {
+class FavoriteRestTest : BaseTestClass(
+    modules = { configureFavoriteRoutes() }
+) {
 
     @Serializable
     data class FavoriteCheckResponse(

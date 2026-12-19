@@ -2,6 +2,7 @@ package rest
 
 import com.helger.css.reader.CSSReader
 import de.mickkc.vibin.config.EnvUtil
+import de.mickkc.vibin.config.configureWebSockets
 import de.mickkc.vibin.db.FavoriteType
 import de.mickkc.vibin.db.tracks.TrackVisibility
 import de.mickkc.vibin.dto.widgets.CreateWidgetDto
@@ -10,27 +11,26 @@ import de.mickkc.vibin.permissions.PermissionType
 import de.mickkc.vibin.repos.FavoriteRepo
 import de.mickkc.vibin.repos.UserRepo
 import de.mickkc.vibin.repos.WidgetRepo
-import de.mickkc.vibin.utils.ChecksumUtil
+import de.mickkc.vibin.routes.configureWidgetRoutes
 import de.mickkc.vibin.utils.AccessCryptoUtil
+import de.mickkc.vibin.utils.ChecksumUtil
 import de.mickkc.vibin.widgets.WidgetType
 import de.mickkc.vibin.widgets.WidgetUtils
 import io.ktor.client.call.*
 import io.ktor.client.request.*
 import io.ktor.http.*
 import org.jsoup.Jsoup
+import utils.BaseTestClass
 import utils.TrackTestUtils
 import utils.UserTestUtils
 import utils.WidgetTestUtils
-import utils.testApp
 import kotlin.io.path.absolutePathString
 import kotlin.io.path.createTempDirectory
-import kotlin.test.Test
-import kotlin.test.assertEquals
-import kotlin.test.assertFalse
-import kotlin.test.assertNotNull
-import kotlin.test.assertTrue
+import kotlin.test.*
 
-class WidgetRestTest {
+class WidgetRestTest : BaseTestClass(
+    modules = { configureWebSockets(); configureWidgetRoutes() }
+) {
 
     // region Get Styles
 

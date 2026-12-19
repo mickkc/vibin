@@ -4,7 +4,7 @@ import de.mickkc.vibin.config.EnvUtil
 import de.mickkc.vibin.troubleshooting.CheckResultMessageType
 import de.mickkc.vibin.troubleshooting.CheckResultState
 import de.mickkc.vibin.troubleshooting.impl.ThumbnailDirectoryChecker
-import utils.testApp
+import kotlinx.coroutines.runBlocking
 import java.nio.file.attribute.PosixFilePermissions
 import kotlin.io.path.absolutePathString
 import kotlin.io.path.createTempDirectory
@@ -15,7 +15,7 @@ import kotlin.test.assertEquals
 class ThumbnailDirectoryCheckerTest {
 
     @Test
-    fun testThumbnailDirectoryChecker_DoesNotExist() = testApp { _ ->
+    fun testThumbnailDirectoryChecker_DoesNotExist() = runBlocking {
         EnvUtil.addOverride(EnvUtil.THUMBNAIL_DIR, "/does/not/exist")
 
         val result = ThumbnailDirectoryChecker.check()
@@ -26,7 +26,7 @@ class ThumbnailDirectoryCheckerTest {
     }
 
     @Test
-    fun testThumbnailDirectoryChecker_NotReadable() = testApp { _ ->
+    fun testThumbnailDirectoryChecker_NotReadable() = runBlocking {
         val dir = createTempDirectory("thumbnails", PosixFilePermissions.asFileAttribute(
             PosixFilePermissions.fromString("---------")
         ))
@@ -41,7 +41,7 @@ class ThumbnailDirectoryCheckerTest {
     }
 
     @Test
-    fun testThumbnailDirectoryChecker_NotWritable() = testApp { _ ->
+    fun testThumbnailDirectoryChecker_NotWritable() = runBlocking {
         val dir = createTempDirectory("thumbnails", PosixFilePermissions.asFileAttribute(
             PosixFilePermissions.fromString("r--r--r--")
         ))
@@ -56,7 +56,7 @@ class ThumbnailDirectoryCheckerTest {
     }
 
     @Test
-    fun testThumbnailDirectoryChecker_IsFile() = testApp { _ ->
+    fun testThumbnailDirectoryChecker_IsFile() = runBlocking {
         val dir = createTempFile("thumbnails")
 
         EnvUtil.addOverride(EnvUtil.THUMBNAIL_DIR, dir.absolutePathString())
@@ -69,7 +69,7 @@ class ThumbnailDirectoryCheckerTest {
     }
 
     @Test
-    fun testThumbnailDirectoryChecker_Valid() = testApp { _ ->
+    fun testThumbnailDirectoryChecker_Valid() = runBlocking {
         val dir = createTempDirectory("thumbnails")
 
         EnvUtil.addOverride(EnvUtil.THUMBNAIL_DIR, dir.absolutePathString())

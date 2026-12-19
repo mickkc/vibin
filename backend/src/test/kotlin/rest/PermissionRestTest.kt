@@ -1,20 +1,19 @@
 package rest
 
+import de.mickkc.vibin.permissions.PermissionType
+import de.mickkc.vibin.repos.PermissionRepo
+import de.mickkc.vibin.routes.configurePermissionRoutes
 import io.ktor.client.call.*
 import io.ktor.client.request.*
 import io.ktor.http.*
 import kotlinx.serialization.Serializable
+import utils.BaseTestClass
 import utils.UserTestUtils
-import utils.testApp
-import de.mickkc.vibin.permissions.PermissionType
-import de.mickkc.vibin.repos.PermissionRepo
-import kotlin.test.Test
-import kotlin.test.assertContains
-import kotlin.test.assertEquals
-import kotlin.test.assertFalse
-import kotlin.test.assertTrue
+import kotlin.test.*
 
-class PermissionRestTest {
+class PermissionRestTest : BaseTestClass(
+    modules = { configurePermissionRoutes() }
+) {
 
     @Serializable
     private data class PermissionToggleResponse(

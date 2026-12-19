@@ -1,18 +1,6 @@
 package rest
 
 import de.mickkc.vibin.db.SessionState
-import io.ktor.client.call.body
-import io.ktor.client.request.bearerAuth
-import io.ktor.client.request.delete
-import io.ktor.client.request.get
-import io.ktor.client.request.parameter
-import io.ktor.client.request.post
-import io.ktor.client.request.put
-import io.ktor.client.request.setBody
-import io.ktor.http.isSuccess
-import utils.PlaylistTestUtils
-import utils.UserTestUtils
-import utils.testApp
 import de.mickkc.vibin.dto.PaginatedDto
 import de.mickkc.vibin.dto.playlists.PlaylistDto
 import de.mickkc.vibin.dto.playlists.PlaylistEditDto
@@ -20,16 +8,19 @@ import de.mickkc.vibin.permissions.PermissionType
 import de.mickkc.vibin.repos.PermissionRepo
 import de.mickkc.vibin.repos.PlaylistRepo
 import de.mickkc.vibin.repos.SessionRepo
-import io.ktor.client.statement.bodyAsText
-import kotlin.test.Test
-import kotlin.test.assertContains
-import kotlin.test.assertEquals
-import kotlin.test.assertFalse
-import kotlin.test.assertNotNull
-import kotlin.test.assertNull
-import kotlin.test.assertTrue
+import de.mickkc.vibin.routes.configurePlaylistRoutes
+import io.ktor.client.call.*
+import io.ktor.client.request.*
+import io.ktor.client.statement.*
+import io.ktor.http.*
+import utils.BaseTestClass
+import utils.PlaylistTestUtils
+import utils.UserTestUtils
+import kotlin.test.*
 
-class PlaylistRestTest {
+class PlaylistRestTest : BaseTestClass(
+    modules = { configurePlaylistRoutes() }
+) {
 
     // region View
 

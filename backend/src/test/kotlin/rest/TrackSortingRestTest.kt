@@ -6,20 +6,23 @@ import de.mickkc.vibin.dto.tracks.MinimalTrackDto
 import de.mickkc.vibin.dto.tracks.TrackSortingCriteria
 import de.mickkc.vibin.repos.TrackRepo
 import de.mickkc.vibin.repos.UserRepo
+import de.mickkc.vibin.routes.configureTrackRoutes
 import io.ktor.client.*
 import io.ktor.client.call.*
 import io.ktor.client.request.*
 import io.ktor.http.*
 import org.jetbrains.exposed.v1.jdbc.transactions.transaction
+import utils.BaseTestClass
 import utils.ListenTestUtils
 import utils.TrackTestUtils
 import utils.initTestDb
-import utils.testApp
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-class TrackSortingRestTest {
+class TrackSortingRestTest : BaseTestClass(
+    modules = { configureTrackRoutes() }
+) {
 
     private suspend fun getSortedTitles(
         client: HttpClient,
