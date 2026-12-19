@@ -1,6 +1,6 @@
-<div align="center">
+<img src="assets/icon.png" style="margin-right: 8px; margin-bottom: 8px" align="left">
 
-![Banner](assets/banner.png)
+<img alt="Vibin'" src="assets/banner.png">
 
 ### Your Personal Music Streaming Server
 
@@ -10,12 +10,8 @@
 ![Lines of Code](https://jks.ndu.wtf/buildStatus/icon?job=vibin-server%2Fmain&config=loc)
 ![Code Coverage](https://jks.ndu.wtf/buildStatus/icon?job=vibin-server%2Fmain&subject=Coverage&status=${instructionCoverage}&color=${colorInstructionCoverage})
 [![License](https://jks.ndu.wtf/buildStatus/icon?job=vibin-server%2Fmain&subject=License&status=GPLv3&color=teal)](LICENSE.md)
-[![Docker Pulls](https://img.shields.io/docker/pulls/mickkc/vibin)](https://hub.docker.com/r/mickkc/vibin)
-![Docker Image Version](https://img.shields.io/docker/v/mickkc/vibin)
 
-</div>
-
----
+<div style="clear:both">
 
 |![Screenshot 1](https://codeberg.org/mickkc/vibin-app/raw/branch/main/fastlane/metadata/android/en-US/images/phoneScreenshots/1.jpg)|![Screenshot 2](https://codeberg.org/mickkc/vibin-app/raw/branch/main/fastlane/metadata/android/en-US/images/phoneScreenshots/2.jpg)|![Screenshot 3](https://codeberg.org/mickkc/vibin-app/raw/branch/main/fastlane/metadata/android/en-US/images/phoneScreenshots/3.jpg)|![Screenshot 4](https://codeberg.org/mickkc/vibin-app/raw/branch/main/fastlane/metadata/android/en-US/images/phoneScreenshots/4.jpg)|![Screenshot 5](https://codeberg.org/mickkc/vibin-app/raw/branch/main/fastlane/metadata/android/en-US/images/phoneScreenshots/5.jpg)|
 |-|-|-|-|-|
