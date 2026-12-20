@@ -47,7 +47,7 @@ Instances send requests sequentially, honor `429` and `503` together with `Retry
 
 ## Metadata
 
-Current `User-Agent` value: `Vibin-Metadata-Bot/0.1.1 (Ktor/3.2.3) +https://codeberg.org/mickkc/vibin/raw/branch/main/BOT_DISCLOSURE.md`
+Current `User-Agent` value: `Vibin-Metadata-Bot/0.1.1 (Ktor/3.6.1) +https://codeberg.org/mickkc/vibin/raw/branch/main/BOT_DISCLOSURE.md`
 
 The `Vibin-Metadata-Bot` is used to search for tracks, artists, albums and lyrics.
 It is run manually by the user of an instance, either once via the search endpoint, or multiple times while a library is
@@ -59,7 +59,7 @@ Sent data:
 
 ## Scrobbling
 
-Current `User-Agent` value: `Vibin-Scrobbling-Bot/0.1.1 (Ktor/3.2.3) +https://codeberg.org/mickkc/vibin/raw/branch/main/BOT_DISCLOSURE.md`
+Current `User-Agent` value: `Vibin-Scrobbling-Bot/0.1.1 (Ktor/3.6.1) +https://codeberg.org/mickkc/vibin/raw/branch/main/BOT_DISCLOSURE.md`
 
 The `Vibin-Scrobbling-Bot` is used to scrobble played tracks to different services.
 It is run whenever the user finishes or skips a track, unless provider-specific rules (e.g. must play at least half of
@@ -75,7 +75,7 @@ Sent data:
 
 ## Update checks
 
-Current `User-Agent` value: `Vibin-Update-Check-Bot/0.1.1 (Ktor/3.2.3) +https://codeberg.org/mickkc/vibin/raw/branch/main/BOT_DISCLOSURE.md`
+Current `User-Agent` value: `Vibin-Update-Check-Bot/0.1.1 (Ktor/3.6.1) +https://codeberg.org/mickkc/vibin/raw/branch/main/BOT_DISCLOSURE.md`
 
 When troubleshooting, the server may check if a newer version exists.
 This sends a single GET-request to https://codeberg.org/api/v1/repos/mickkc/vibin/releases and should not happen more
