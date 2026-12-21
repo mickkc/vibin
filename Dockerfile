@@ -10,8 +10,6 @@ RUN gradle clean build -i --stacktrace
 # Stage 2: Build Application
 FROM gradle:jdk-21-and-24-corretto AS build
 COPY --from=cache /home/gradle/cache_home /home/gradle/.gradle
-COPY backend/ /usr/src/app/
-WORKDIR /usr/src/app
 COPY --chown=gradle:gradle backend/ /home/gradle/src
 WORKDIR /home/gradle/src
 # Build the fat JAR, Gradle also supports shadow
